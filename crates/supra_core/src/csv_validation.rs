@@ -42,6 +42,7 @@ pub fn validate_employee_headers(headers: &[String]) -> Vec<String> {
 }
 
 /// Validate a single employee CSV row during dry-run import.
+#[allow(clippy::too_many_arguments)]
 pub fn validate_employee_row(
     row_number: usize,
     first_name: &str,
