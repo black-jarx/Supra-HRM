@@ -254,7 +254,7 @@ mod tests {
 
     #[test]
     fn exact_basis_points_half_up() {
-        let m = Money::usd_cents(100_05); // $100.05
+        let m = Money::usd_cents(10_005); // $100.05
         let tax = m.mul_bps_half_up(1500).unwrap(); // 15.00% = $15.0075 -> $15.01
         assert_eq!(tax.minor, 1501);
     }
