@@ -74,6 +74,7 @@ pub fn seed_demo(db: &Database) -> Result<()> {
     }
 
     // Employees (salary in integer cents!)
+    #[allow(clippy::type_complexity)]
     let employees: &[(&str, &str, &str, &str, &str, &str, &str, &str, &str, Option<&str>, &str, &str, &str, Option<&str>, i64)] = &[
         ("emp-001", "SH-001", "Elena", "Vance", "elena.vance@supralabs.io", "+1-512-555-0101", "dept-exec", "loc-hq", "Chief Executive Officer", None, "full_time", "active", "2022-01-10", None, 26_000_000),
         ("emp-002", "SH-002", "Marcus", "Chen", "marcus.chen@supralabs.io", "+1-512-555-0102", "dept-eng", "loc-hq", "VP of Engineering", Some("emp-001"), "full_time", "active", "2022-03-14", None, 21_500_000),
