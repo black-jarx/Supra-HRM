@@ -24,11 +24,13 @@ pub fn atomic_backup(db: &Database, dest_path: impl AsRef<Path>) -> Result<bool>
     {
         let mut dst_conn =
             Connection::open(&tmp_path).map_err(|e| SupraError::Database(e.to_string()))?;
-        let backup =
-            Backup::new(db.conn(), &mut dst_conn).map_err(|e| SupraError::Database(e.to_string()))?;
-        backup
-            .run_to_completion(5, Duration::from_millis(10), None)
-            .map_err(|e| SupraError::Database(e.to_string()))?;
+        {
+            let backup = Backup::new(db.conn(), &mut dst_conn)
+                .map_err(|e| SupraError::Database(e.to_string()))?;
+            backup
+                .run_to_completion(5, Duration::from_millis(10), None)
+                .map_err(|e| SupraError::Database(e.to_string()))?;
+        }
 
         let check: String = dst_conn
             .query_row("PRAGMA integrity_check;", [], |row| row.get(0))
