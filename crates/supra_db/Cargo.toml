@@ -1,0 +1,16 @@
+[package]
+name = "supra_db"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+chrono = { workspace = true }
+rusqlite = { workspace = true }
+serde_json = { workspace = true }
+supra_core = { workspace = true }
+tracing = { workspace = true }
+uuid = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }

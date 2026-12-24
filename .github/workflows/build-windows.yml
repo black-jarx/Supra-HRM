@@ -1,0 +1,78 @@
+name: Build Windows x86_64
+
+on:
+  push:
+    branches: [ main, master ]
+    tags: [ "v*" ]
+  pull_request:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  RUST_BACKTRACE: 1
+  TARGET: x86_64-pc-windows-msvc
+  BINARY_NAME: supra_ui.exe
+
+jobs:
+  build-windows:
+    name: Build & Test (Windows 64-bit)
+    runs-on: windows-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install stable Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ env.TARGET }}
+          components: clippy, rustfmt
+
+      - name: Cache Cargo dependencies and build artifacts
+        uses: Swatinem/rust-cache@v2
+        with:
+          key: windows-x64
+
+      - name: Check formatting
+        run: cargo fmt --all -- --check
+        continue-on-error: true
+
+      - name: Run workspace unit & integration tests
+        run: cargo test --workspace --target ${{ env.TARGET }}
+
+      - name: Run Clippy
+        run: cargo clippy --workspace --all-targets --target ${{ env.TARGET }} -- -D warnings
+
+      - name: Build release binary (Windows x86_64)
+        run: cargo build --release --workspace --target ${{ env.TARGET }}
+
+      - name: Package Windows release bundle
+        shell: pwsh
+        run: |
+          $stage = "dist/supra-hrm-windows-x86_64"
+          New-Item -ItemType Directory -Force -Path $stage | Out-Null
+          Copy-Item "target/${{ env.TARGET }}/release/${{ env.BINARY_NAME }}" "$stage/supra-hrm.exe"
+          Copy-Item "README.md" "$stage/README.md"
+          Compress-Archive -Path "$stage/*" -DestinationPath "dist/supra-hrm-windows-x86_64.zip" -Force
+
+      - name: Upload Windows x86_64 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: supra-hrm-windows-x86_64
+          path: dist/supra-hrm-windows-x86_64.zip
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Publish GitHub Release asset on tags
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/supra-hrm-windows-x86_64.zip
+          generate_release_notes: true

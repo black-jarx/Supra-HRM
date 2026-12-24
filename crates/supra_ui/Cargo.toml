@@ -1,0 +1,19 @@
+[package]
+name = "supra_ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "supra_ui"
+path = "src/main.rs"
+
+[dependencies]
+chrono = { workspace = true }
+clap = { workspace = true }
+gpui = { workspace = true }
+supra_core = { workspace = true }
+supra_db = { workspace = true }
+supra_io = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }

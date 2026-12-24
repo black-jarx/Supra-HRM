@@ -1,0 +1,10 @@
+/target
+**/*.rs.bk
+*.db
+*.db-shm
+*.db-wal
+/blobs
+/backups
+/exports
+.DS_Store
+Thumbs.db

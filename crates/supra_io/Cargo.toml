@@ -1,0 +1,16 @@
+[package]
+name = "supra_io"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+csv = { workspace = true }
+hex = { workspace = true }
+rust_xlsxwriter = { workspace = true }
+sha2 = { workspace = true }
+supra_core = { workspace = true }
+supra_db = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
