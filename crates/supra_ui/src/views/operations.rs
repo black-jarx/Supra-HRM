@@ -53,7 +53,7 @@ pub fn render_lifecycle(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraA
                             .child(
                                 div()
                                     .text_sm()
-                                    .font_medium()
+                                    .font_weight(gpui::FontWeight::MEDIUM)
                                     .text_color(t.text_primary)
                                     .child(format!(
                                         "{} {}",
@@ -91,7 +91,7 @@ pub fn render_lifecycle(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraA
                         .flex_row()
                         .justify_between()
                         .text_sm()
-                        .child(div().font_semibold().text_color(t.text_primary).child("Checklist Progress"))
+                        .child(div().font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.text_primary).child("Checklist Progress"))
                         .child(div().text_color(t.text_muted).child(format!("{done}/{} completed ({pct}%)", app.snapshot.tasks.len()))),
                 )
                 .child(progress_bar(t, pct, t.success)),
@@ -122,7 +122,7 @@ pub fn render_attendance(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                 .rounded_md()
                 .bg(t.success)
                 .text_xs()
-                .font_semibold()
+                .font_weight(gpui::FontWeight::SEMIBOLD)
                 .text_color(rgb(0xFFFFFF))
                 .cursor_pointer()
                 .on_click(cx.listener(move |this, _, _, cx| {
@@ -169,7 +169,7 @@ pub fn render_attendance(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                 .rounded_md()
                 .bg(t.accent)
                 .text_xs()
-                .font_medium()
+                .font_weight(gpui::FontWeight::MEDIUM)
                 .text_color(rgb(0xFFFFFF))
                 .cursor_pointer()
                 .on_click(cx.listener(|this, _, _, cx| {
@@ -200,7 +200,7 @@ pub fn render_attendance(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                         .child(
                             div()
                                 .text_sm()
-                                .font_medium()
+                                .font_weight(gpui::FontWeight::MEDIUM)
                                 .text_color(t.text_primary)
                                 .child(format!("{} — {}", a.work_date, a.employee_name)),
                         )
@@ -271,7 +271,7 @@ pub fn render_leave(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>)
                                 .child(
                                     div()
                                         .text_sm()
-                                        .font_semibold()
+                                        .font_weight(gpui::FontWeight::SEMIBOLD)
                                         .text_color(t.text_primary)
                                         .child(lr.employee_name.clone()),
                                 )
@@ -357,7 +357,7 @@ pub fn render_leave(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>)
         .child(requests)
         .child(
             card(t)
-                .child(div().text_sm().font_semibold().text_color(t.text_primary).child("2026 Integer-Minute Balance Ledger"))
+                .child(div().text_sm().font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.text_primary).child("2026 Integer-Minute Balance Ledger"))
                 .child(balances),
         )
 }

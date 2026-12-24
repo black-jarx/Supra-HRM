@@ -42,7 +42,7 @@ pub fn render_payroll(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp
                                     .child(
                                         div()
                                             .text_base()
-                                            .font_semibold()
+                                            .font_weight(gpui::FontWeight::SEMIBOLD)
                                             .text_color(t.text_primary)
                                             .child(run.period_label.clone()),
                                     )
@@ -68,7 +68,7 @@ pub fn render_payroll(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp
                                 .rounded_md()
                                 .bg(t.accent)
                                 .text_xs()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(rgb(0xFFFFFF))
                                 .cursor_pointer()
                                 .on_click(cx.listener(move |this, _, _, cx| {
@@ -102,7 +102,7 @@ pub fn render_payroll(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp
                 .text_xs()
                 .child(
                     div()
-                        .font_semibold()
+                        .font_weight(gpui::FontWeight::SEMIBOLD)
                         .text_color(t.text_primary)
                         .child(format!("{} ({})", item.employee_name, item.employee_number)),
                 )
@@ -156,7 +156,7 @@ pub fn render_payroll(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp
                                 .rounded_md()
                                 .bg(t.accent)
                                 .text_xs()
-                                .font_medium()
+                                .font_weight(gpui::FontWeight::MEDIUM)
                                 .text_color(rgb(0xFFFFFF))
                                 .cursor_pointer()
                                 .on_click(cx.listener(|this, _, _, cx| {
@@ -171,7 +171,7 @@ pub fn render_payroll(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp
         .child(
             div()
                 .text_sm()
-                .font_semibold()
+                .font_weight(gpui::FontWeight::SEMIBOLD)
                 .text_color(t.text_primary)
                 .child("Line Items (Exact Integer Minor Units)"),
         )
@@ -208,7 +208,7 @@ pub fn render_assets(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child(format!("{} — {}", a.asset_tag, a.name)),
                         )

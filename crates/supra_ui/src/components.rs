@@ -10,7 +10,7 @@ pub fn status_pill(label: impl Into<SharedString>, color: Rgba) -> Div {
         .border_1()
         .border_color(color)
         .text_xs()
-        .font_medium()
+        .font_weight(gpui::FontWeight::MEDIUM)
         .text_color(color)
         .child(label.into())
 }
@@ -25,7 +25,7 @@ pub fn avatar(initials: impl Into<SharedString>, color_hex: u32) -> Div {
         .items_center()
         .justify_center()
         .text_xs()
-        .font_bold()
+        .font_weight(gpui::FontWeight::BOLD)
         .text_color(rgb(0xFFFFFF))
         .child(initials.into())
 }
@@ -51,14 +51,14 @@ pub fn kpi_card(
         .child(
             div()
                 .text_xs()
-                .font_medium()
+                .font_weight(gpui::FontWeight::MEDIUM)
                 .text_color(tokens.text_muted)
                 .child(label.into()),
         )
         .child(
             div()
                 .text_2xl()
-                .font_bold()
+                .font_weight(gpui::FontWeight::BOLD)
                 .text_color(accent)
                 .child(value.into()),
         )
@@ -85,7 +85,7 @@ pub fn card(tokens: &ThemeTokens) -> Div {
 pub fn section_title(tokens: &ThemeTokens, title: impl Into<SharedString>) -> Div {
     div()
         .text_lg()
-        .font_semibold()
+        .font_weight(gpui::FontWeight::SEMIBOLD)
         .text_color(tokens.text_primary)
         .child(title.into())
 }
@@ -109,7 +109,7 @@ pub fn empty_state(
         .child(
             div()
                 .text_base()
-                .font_semibold()
+                .font_weight(gpui::FontWeight::SEMIBOLD)
                 .text_color(tokens.text_primary)
                 .child(title.into()),
         )

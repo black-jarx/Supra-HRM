@@ -63,7 +63,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                         .flex_row()
                         .justify_between()
                         .text_xs()
-                        .child(div().font_medium().text_color(t.text_primary).child(row.department.clone()))
+                        .child(div().font_weight(gpui::FontWeight::MEDIUM).text_color(t.text_primary).child(row.department.clone()))
                         .child(
                             div()
                                 .text_color(t.text_muted)
@@ -118,7 +118,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                                     .child(
                                         div()
                                             .text_sm()
-                                            .font_semibold()
+                                            .font_weight(gpui::FontWeight::SEMIBOLD)
                                             .text_color(t.text_primary)
                                             .child(lr.employee_name.clone()),
                                     )
@@ -149,7 +149,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                                     .rounded_md()
                                     .bg(t.success)
                                     .text_xs()
-                                    .font_semibold()
+                                    .font_weight(gpui::FontWeight::SEMIBOLD)
                                     .text_color(rgb(0xFFFFFF))
                                     .cursor_pointer()
                                     .on_click(cx.listener(move |this, _, _, cx| {
@@ -197,7 +197,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child("Headcount & Annualized Budget by Department"),
                         )
@@ -209,7 +209,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child("Needs Attention — Approval Queue"),
                         )

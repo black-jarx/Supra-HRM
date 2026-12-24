@@ -110,7 +110,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                 .rounded_md()
                 .bg(t.accent)
                 .text_xs()
-                .font_medium()
+                .font_weight(gpui::FontWeight::MEDIUM)
                 .text_color(gpui::rgb(0xFFFFFF))
                 .cursor_pointer()
                 .on_click(cx.listener(|this, _, _, cx| {
@@ -162,7 +162,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                                     .child(
                                         div()
                                             .text_sm()
-                                            .font_semibold()
+                                            .font_weight(gpui::FontWeight::SEMIBOLD)
                                             .text_color(t.text_primary)
                                             .child(e.full_name()),
                                     )
@@ -219,7 +219,7 @@ pub fn render(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Di
                                     .child(
                                         div()
                                             .text_sm()
-                                            .font_semibold()
+                                            .font_weight(gpui::FontWeight::SEMIBOLD)
                                             .text_color(t.text_primary)
                                             .child(format!("{} ({})", e.full_name(), e.employee_number)),
                                     )
@@ -377,7 +377,7 @@ fn render_inspector(
                 .child(
                     div()
                         .text_base()
-                        .font_bold()
+                        .font_weight(gpui::FontWeight::BOLD)
                         .text_color(t.text_primary)
                         .child(emp.full_name()),
                 )

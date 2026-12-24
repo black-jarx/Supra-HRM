@@ -40,7 +40,7 @@ pub fn render_recruiting(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                     .child(
                         div()
                             .text_xs()
-                            .font_bold()
+                            .font_weight(gpui::FontWeight::BOLD)
                             .text_color(t.text_primary)
                             .child(stage.label()),
                     )
@@ -68,7 +68,7 @@ pub fn render_recruiting(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                     .child(
                         div()
                             .text_sm()
-                            .font_semibold()
+                            .font_weight(gpui::FontWeight::SEMIBOLD)
                             .text_color(t.text_primary)
                             .child(c.candidate_name.clone()),
                     )
@@ -111,7 +111,7 @@ pub fn render_recruiting(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supra
                                         .rounded_md()
                                         .bg(t.success)
                                         .text_xs()
-                                        .font_semibold()
+                                        .font_weight(gpui::FontWeight::SEMIBOLD)
                                         .text_color(rgb(0xFFFFFF))
                                         .cursor_pointer()
                                         .on_click(cx.listener(move |this, _, _, cx| {
@@ -158,7 +158,7 @@ pub fn render_performance(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supr
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child(format!("{} — {}", g.title, g.employee_name)),
                         )
@@ -206,7 +206,7 @@ pub fn render_performance(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Supr
                         .child(
                             div()
                                 .text_sm()
-                                .font_medium()
+                                .font_weight(gpui::FontWeight::MEDIUM)
                                 .text_color(t.text_primary)
                                 .child(format!("{} ({})", r.employee_name, r.cycle_name)),
                         )
@@ -257,7 +257,7 @@ pub fn render_docs(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) 
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child(format!("{} (v{})", d.title, d.version_tag)),
                         )
@@ -277,7 +277,7 @@ pub fn render_docs(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) 
                             .rounded_md()
                             .bg(t.accent)
                             .text_xs()
-                            .font_medium()
+                            .font_weight(gpui::FontWeight::MEDIUM)
                             .text_color(rgb(0xFFFFFF))
                             .cursor_pointer()
                             .on_click(cx.listener(move |this, _, _, cx| {
@@ -339,7 +339,7 @@ pub fn render_settings(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraAp
                         .child(
                             div()
                                 .text_sm()
-                                .font_semibold()
+                                .font_weight(gpui::FontWeight::SEMIBOLD)
                                 .text_color(t.text_primary)
                                 .child(a.title.clone()),
                         )
@@ -381,7 +381,7 @@ pub fn render_settings(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraAp
                 .child(
                     div()
                         .text_sm()
-                        .font_semibold()
+                        .font_weight(gpui::FontWeight::SEMIBOLD)
                         .text_color(t.text_primary)
                         .child("Active Local RBAC Role (Enforced on All Mutations & Exports)"),
                 )
@@ -406,7 +406,7 @@ pub fn render_settings(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraAp
                                 .rounded_md()
                                 .bg(t.accent)
                                 .text_xs()
-                                .font_medium()
+                                .font_weight(gpui::FontWeight::MEDIUM)
                                 .text_color(rgb(0xFFFFFF))
                                 .cursor_pointer()
                                 .on_click(cx.listener(|this, _, _, cx| {
@@ -420,7 +420,7 @@ pub fn render_settings(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraAp
         .child(anns)
         .child(
             card(t)
-                .child(div().text_sm().font_semibold().text_color(t.text_primary).child("Immutable Audit Trail (Latest 20)"))
+                .child(div().text_sm().font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.text_primary).child("Immutable Audit Trail (Latest 20)"))
                 .child(logs),
         )
 }

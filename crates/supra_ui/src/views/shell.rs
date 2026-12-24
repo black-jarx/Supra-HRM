@@ -100,7 +100,7 @@ impl Render for SupraApp {
                         .rounded_md()
                         .bg(bg)
                         .text_sm()
-                        .font_medium()
+                        .font_weight(gpui::FontWeight::MEDIUM)
                         .text_color(rgb(0xFFFFFF))
                         .cursor_pointer()
                         .on_click(cx.listener(|this, _, _, cx| {
@@ -162,7 +162,7 @@ fn render_sidebar(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -
                     .gap_3()
                     .child(div().text_sm().child(sec.short_icon()))
                     .when(!app.sidebar_collapsed, |d| {
-                        d.child(div().text_sm().font_medium().child(sec.label()))
+                        d.child(div().text_sm().font_weight(gpui::FontWeight::MEDIUM).child(sec.label()))
                     }),
             )
             .when(!app.sidebar_collapsed, |d| {
@@ -198,7 +198,7 @@ fn render_sidebar(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -
                         .child(
                             div()
                                 .text_base()
-                                .font_bold()
+                                .font_weight(gpui::FontWeight::BOLD)
                                 .text_color(t.text_primary)
                                 .child(if app.sidebar_collapsed {
                                     "S"
@@ -277,7 +277,7 @@ fn render_topbar(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) ->
                 .child(
                     div()
                         .text_sm()
-                        .font_semibold()
+                        .font_weight(gpui::FontWeight::SEMIBOLD)
                         .text_color(t.text_primary)
                         .child(app.active_section.label()),
                 ),
@@ -394,7 +394,7 @@ fn render_topbar(app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) ->
         )
 }
 
-fn render_command_palette(_app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Div {
+fn render_command_palette(_app: &SupraApp, t: &ThemeTokens, cx: &mut Context<SupraApp>) -> gpui::Stateful<Div> {
     let actions: &[(&str, &str)] = &[
         ("go_dir", "Go to Employee Directory"),
         ("go_org", "Go to Org Chart"),
@@ -472,7 +472,7 @@ fn render_command_palette(_app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Sup
                 .child(
                     div()
                         .text_sm()
-                        .font_semibold()
+                        .font_weight(gpui::FontWeight::SEMIBOLD)
                         .text_color(t.text_primary)
                         .child("Command Palette — Instant Actions"),
                 )
@@ -480,7 +480,7 @@ fn render_command_palette(_app: &SupraApp, t: &ThemeTokens, cx: &mut Context<Sup
         )
 }
 
-fn render_shortcuts_modal(t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Div {
+fn render_shortcuts_modal(t: &ThemeTokens, cx: &mut Context<SupraApp>) -> gpui::Stateful<Div> {
     let rows = [
         ("Ctrl/Cmd + K", "Command Palette"),
         ("Ctrl/Cmd + B", "Toggle Sidebar"),
@@ -497,7 +497,7 @@ fn render_shortcuts_modal(t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Div {
                 .flex_row()
                 .justify_between()
                 .text_sm()
-                .child(div().font_semibold().text_color(t.accent).child(k))
+                .child(div().font_weight(gpui::FontWeight::SEMIBOLD).text_color(t.accent).child(k))
                 .child(div().text_color(t.text_secondary).child(v)),
         );
     }
@@ -528,7 +528,7 @@ fn render_shortcuts_modal(t: &ThemeTokens, cx: &mut Context<SupraApp>) -> Div {
                 .child(
                     div()
                         .text_base()
-                        .font_bold()
+                        .font_weight(gpui::FontWeight::BOLD)
                         .text_color(t.text_primary)
                         .child("Keyboard Shortcuts"),
                 )

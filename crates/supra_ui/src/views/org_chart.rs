@@ -110,7 +110,7 @@ fn render_node(
                                 .child(
                                     div()
                                         .text_sm()
-                                        .font_semibold()
+                                        .font_weight(gpui::FontWeight::SEMIBOLD)
                                         .text_color(t.text_primary)
                                         .child(SharedString::from(emp.full_name())),
                                 )
